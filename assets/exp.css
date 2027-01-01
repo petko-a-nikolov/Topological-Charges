@@ -1,0 +1,33 @@
+/* PN-GFT, PN-CC, PN-PDE: избор на изложение (по изнесени лекции / по теми) и двата бутона за него; достъпност, таблици, печат */
+body:not(.them) .by-them,body.them .by-lec{display:none!important}
+/* двата бутона в началото на страницата: със същата малка височина като лентата */
+.expo{margin:0 0 .5rem}.expo .seg button{font-size:.84rem}@media(max-width:620px){.expo .seg button{font-size:.76rem;padding:0 .3rem}}
+.tm>span.by-them a,.tm a{white-space:nowrap}
+/* английското издание няма редакторски изглед */
+html[lang="en"] .only-ed{display:none!important}
+/* заглавие с дълга формула: формулата се пренася или смалява, а не излиза извън картата */
+.card h2>span,.card h3>span,.card h4>span{min-width:0}
+/* препратка във формула: цветът на другите препратки (MathJax я прави чисто синя и на тъмен фон) */
+body mjx-container[jax="SVG"] svg a{fill:var(--ac);stroke:var(--ac)}
+/* котва на заглавие от записките, което е слято със заглавието на лекцията: старите връзки към него водят в началото на лекцията */
+.ank{display:block;height:0}
+/* “(продължение)” след заглавието и бележката откъде е границата на лекцията */
+small.cnt{font-weight:400;font-size:.76em;color:var(--mut);white-space:nowrap}
+.lsrc{font:400 .84rem/1.45 var(--ui);color:var(--mut);margin:.1rem 0 .9em;text-align:left;text-wrap:pretty}
+/* широка таблица: сянка в десния край, докато има още */
+.tw.ov{box-shadow:inset -18px 0 14px -14px rgba(20,30,35,.45)}.tw.ov.end{box-shadow:inset 18px 0 14px -14px rgba(20,30,35,.45)}:root[data-theme=dark] .tw.ov{box-shadow:inset -18px 0 14px -14px rgba(0,0,0,.9)}:root[data-theme=dark] .tw.ov.end{box-shadow:inset 18px 0 14px -14px rgba(0,0,0,.9)}
+/* достъпност: връзка към текста, намалено движение; екранният четец не чете знаците + и − (състоянието е в aria-expanded) */
+.skip{position:absolute;left:8px;top:-60px;z-index:60;background:var(--ac);color:var(--on);padding:10px 14px;border-radius:8px;font:600 14px/1 var(--ui);text-decoration:none}.skip:focus{top:8px}
+section:focus,main:focus{outline:0}
+.outline .all .s0>h2:before,.outline .all .s1>h2:before,.outline .all .s2>h3:before,.outline .all .s3>h4:before{content:"+" / ""}.outline .all .open>h2:before,.outline .all .open>h3:before,.outline .all .open>h4:before{content:"−" / ""}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}:target,.tg{background:var(--acs)}}
+/* без JavaScript */
+.nojs{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:.72rem;padding:.85rem .9rem}.nojs h2{font:700 1.13em/1.27 var(--tx);margin:0 0 .5rem}
+/* печат от браузъра: винаги на светло; заглавията не остават последни на страницата */
+@media print{.expo,.fnp,.skip,.drawer,.dim,.pop,.sp,.lsrc,.pg0[data-w]{display:none!important}[data-theme=dark] .tk{filter:none}body{background:#fff}
+.card h2,.card h3,.card h4,.thn{break-after:avoid}figure,.eq,tr{break-inside:avoid}.tw{box-shadow:none!important}}
+/* размерите на BkPQED (test_vid.py): радиусът на картата със списъка и разстоянието след номера в съдържанието под ≡ на телефона */
+.card.all{border-radius:.72rem}@media(min-width:621px){.card.all{border-radius:.9rem}}@media(max-width:620px){.drawer .toc a{gap:.3rem}}
+/* дълга дума в заглавие (“Факторпространство”) не излиза от картата на тесен екран: дели се с тире, а ако браузърът не може – се пренася */
+main section>h2,main section>h3,main section>h4{overflow-wrap:break-word}main section>h2>span,main section>h3>span,main section>h4>span{min-width:0}
+@supports(hyphenate-limit-chars:17 5 5){main section>h2,main section>h3,main section>h4{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:17 5 5}}
